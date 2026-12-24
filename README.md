@@ -1,8 +1,33 @@
-# InsureFlow – Digital Insurance Claim Processing Platform (Backend)
+# InsureFlow – Digital Insurance Claim Processing Platform
 
-A production-minded, Java 25 + Spring Boot microservices backend for digital vehicle insurance claim submission, document upload to Amazon S3, officer verification, approval, and simulated settlement.
+**InsureFlow** (*"Insurance claims. Simplified."*) is a full-stack, production-minded **digital vehicle insurance claim processing platform** built with a **Java 25 + Spring Boot microservices backend** and a **React + TypeScript frontend**. It manages the entire motor claim lifecycle—from policy eligibility checks and private Amazon S3 document uploads to officer verification, approval, and simulated payout settlement.
 
-> **Project Phase Status**: **Phase 1 (Complete Backend)** is implemented and tested. **Phase 2 (React + TypeScript Frontend)** has intentionally not been started yet.
+> **Project Status**: **Phase 1 (Microservices Backend)** and **Phase 2 (React + TypeScript Frontend)** are both implemented, integrated through the API Gateway (`http://localhost:8080`), and verified end-to-end.
+
+---
+
+## Introduction
+
+### Main Purpose
+The main purpose of **InsureFlow** is to replace slow, opaque, paper-heavy vehicle insurance claims with a **structured, transparent, multi-role digital workflow**. Customers can file claims online and follow every decision step in real time, Review Officers can inspect evidence and process approvals from a dedicated workspace, and Administrators can manage officer accounts and vehicle policies centrally.
+
+### Who Is It For?
+- **Policyholders (Customers)**: View active vehicle policies and remaining coverage limits, submit claims, upload accident photos and supporting documents, re-upload requested files, and track progress across **four transparent stages** (`Policy Verification` → `Document Verification` → `Approval / Rejection` → `Payment / Settlement`).
+- **Review Officers**: Work from a dedicated officer portal with a cached queue dashboard, preview customer-uploaded documents securely, verify policy terms, request additional documents when evidence is incomplete, specify approved payout amounts, and trigger or retry simulated settlements.
+- **Administrators**: Provision and enable/disable Review Officer accounts and create or manage customer vehicle insurance policies.
+
+### What Problems Does It Solve?
+- **"Black-Box" Claim Delays**: Instead of a single vague status, InsureFlow breaks each claim into four independent, audited stages with timestamped remarks (`ClaimStatusHistory`), so customers know exactly which stage is active or what action is needed.
+- **Unsafe Document Handling**: Eliminates storing binary files in relational databases or public buckets; files are validated by size/MIME type/signature, stored in a **private Amazon S3 bucket**, and accessed strictly through short-lived, role-authorized **pre-signed URLs**.
+- **Coverage Overspend & Duplicate Payouts**: Uses **7-step policy eligibility validation**, database **pessimistic row locking (`PESSIMISTIC_WRITE`)**, and **idempotency keys** so concurrent claims cannot exceed remaining policy coverage and settled claims cannot be paid twice.
+- **Session Friction Across Microservices**: Bridges a **reactive Spring Cloud Gateway** with **six servlet-based Spring MVC microservices** using a unified `INSUREFLOW_SESSION` cookie backed by **Redis** (server-side sessions, zero JWTs).
+- **Tight Monolith Coupling**: Enforces a strict **database-per-service** architecture (6 isolated PostgreSQL databases, zero cross-database foreign keys) connected over **OpenFeign + Netflix Eureka + Spring Cloud LoadBalancer** with internal route isolation (`/internal/**` blocked at the Gateway).
+
+### Why Use InsureFlow?
+1. **End-to-End Accountability**: Every stage transition, officer verification, document check, and payment attempt is persisted with audit history.
+2. **Real Cloud & Distributed Engineering**: Uses real **Amazon S3**, **PostgreSQL 18 + Flyway**, **Redis 7**, **Spring Cloud Config & Eureka**, and **Resilience4j**—not mocked shortcuts.
+3. **Production Observability Built In**: Ships pre-configured with **OpenTelemetry**, **Jaeger** (distributed trace propagation across Gateway and OpenFeign calls), **Prometheus**, and **Grafana**.
+4. **Strict Role-Based Security**: Backend authorization is enforced independently by every microservice for `CUSTOMER`, `REVIEW_OFFICER`, and `ADMIN`, preventing cross-customer access or privilege escalation.
 
 ---
 
