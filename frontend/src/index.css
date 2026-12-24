@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-deep: #04111c;
+  --color-foam: #cfeef2;
+  --color-midnight: #101D33;
+  --color-deep-navy: #172A46;
+  --color-teal: #0F9F91;
+  --color-emerald: #16866F;
+  --color-canvas: #F7F8F6;
+  --color-surface: #FFFFFF;
+  --color-slate-text: #526174;
+  --color-gold: #C6A66B;
+  --color-success: #16865B;
+  --color-warning: #D69A36;
+  --color-danger: #D94F55;
+
+  --font-serif-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --side-l: max(16px, env(safe-area-inset-left, 0px), 3.2vw);
+    --side-r: max(16px, env(safe-area-inset-right, 0px), 3.2vw);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html.dark body {
+    background-color: #0B0F17;
+    color: #F8FAFC;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+.animate-rise {
+  animation: rise 1.1s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.animate-drift {
+  animation: drift 16s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.glass-hero {
+  border: 1px solid rgba(242, 246, 248, 0.18);
+  background: rgba(8, 28, 44, 0.36);
+  backdrop-filter: blur(14px);
+}
+
+.ease-soft {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Subtle architectural surface shadow and 3D depth helpers */
+.insure-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(16, 29, 51, 0.08);
+  box-shadow:
+    0 1px 2px rgba(16, 29, 51, 0.04),
+    0 8px 24px -12px rgba(16, 29, 51, 0.08);
+}
+
+html.dark .insure-card {
+  background-color: #131B2E;
+  border-color: #27354D;
+  color: #F8FAFC;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.insure-card-elevated {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(16, 29, 51, 0.09);
+  box-shadow:
+    0 4px 10px -2px rgba(16, 29, 51, 0.06),
+    0 20px 40px -18px rgba(16, 29, 51, 0.14);
+}
+
+html.dark .insure-card-elevated {
+  background-color: #131B2E;
+  border-color: #2E3D59;
+  color: #F8FAFC;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* Ensure shared portal headings, inputs, and tables adapt cleanly in Dark theme */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"])::placeholder,
+html.dark textarea::placeholder {
+  color: #94A3B8;
+}
+
+html.dark main h1,
+html.dark main h2,
+html.dark main h3,
+html.dark main h4 {
+  color: #F9FAFB;
+}
+
+html.dark main table thead {
+  background-color: #0B0F17;
+  color: #9CA3AF;
+}
+
+html.dark main table td,
+html.dark main table th {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
