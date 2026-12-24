@@ -2,7 +2,6 @@
 
 **InsureFlow** (*"Insurance claims. Simplified."*) is a full-stack, production-minded **digital vehicle insurance claim processing platform** built with a **Java 25 + Spring Boot microservices backend** and a **React + TypeScript frontend**. It manages the entire motor claim lifecycle—from policy eligibility checks and private Amazon S3 document uploads to officer verification, approval, and simulated payout settlement.
 
-> **Project Status**: **Phase 1 (Microservices Backend)** and **Phase 2 (React + TypeScript Frontend)** are both implemented, integrated through the API Gateway (`http://localhost:8080`), and verified end-to-end.
 
 ---
 
